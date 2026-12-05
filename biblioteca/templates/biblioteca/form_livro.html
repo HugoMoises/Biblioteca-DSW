@@ -1,11 +1,9 @@
 
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>{{ titulo }}</title>
-</head>
-<body>
+{% extends 'base.html' %}
+
+{% block title %}{{ titulo }}{% endblock %}
+
+{% block content %}
 
     <h1>{{ titulo }}</h1>
 
@@ -65,7 +63,6 @@
         <button type="submit">{{ botao }}</button>
     </form>
 
-    <a href="{% url 'livros' %}">Voltar</a>
+    <a href="{% url 'biblioteca:livros' %}">Voltar</a>
 
-</body>
-</html>
+{% endblock %}

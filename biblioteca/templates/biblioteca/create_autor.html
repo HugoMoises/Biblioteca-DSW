@@ -1,13 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Criar Autor</title>
-</head>
-<body>
+{% extends 'base.html' %}
+
+{% block title %}Criar novo autor{% endblock %}
+
+{% block content %}
+
     <h1>Criar novo autor</h1>
-    <form action="{% url 'create-autor' %}" method="post">
+    <form action="{% url 'biblioteca:create-autor' %}" method="post">
     {% csrf_token %}
     <div>
         {{ form.name.label_tag }}
@@ -23,6 +21,5 @@
 
     <button type="submit">Criar</button>
 
-</form>
-</body>
-</html>
+    </form>
+{% endblock %}

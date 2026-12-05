@@ -1,6 +1,12 @@
 
-<h1>Sobre a Mini Biblioteca</h1>
+{% extends 'base.html' %}
 
-<p>Total de livros: {{ total_livros }}</p>
+{% block title %}Sobre a Mini Biblioteca{% endblock %}
 
-<p>Livros disponíveis: {{ livros_disponiveis }}</p>
+{% block content %}
+    <h1>Sobre a Mini Biblioteca</h1>
+
+    <p>Total de livros: {{ total_livros }}</p>
+
+    <p>Livros disponíveis: {{ livros_disponiveis }}</p>
+{% endblock %}

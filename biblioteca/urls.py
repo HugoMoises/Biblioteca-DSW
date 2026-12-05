@@ -1,6 +1,8 @@
 from django.urls import path
 from . import views
 
+app_name = 'biblioteca'
+
 urlpatterns = [
     path("", views.LivroListView.as_view(), name="livros"),
     path("livros/novo/", views.LivroCreateView.as_view(), name="livro-criar"),

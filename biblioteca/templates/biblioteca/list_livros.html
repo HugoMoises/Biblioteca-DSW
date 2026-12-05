@@ -1,15 +1,11 @@
+{% extends 'base.html' %}
 
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>Livros</title>
-</head>
-<body>
+{% block title %}Biblioteca{% endblock %}
 
+{% block content %}
     <h1>Biblioteca</h1>
 
-    <a href="{% url 'livro-criar' %}">Novo livro</a>
+    <a href="{% url 'biblioteca:livro-criar' %}">Novo livro</a>
 
     <ul>
         {% for livro in livros %}
@@ -17,7 +13,7 @@
                 {{ livro.titulo }} -
 
                 {% for autor in livro.autor.all %}
-                    <a href="{% url 'autor' autor.id %}">{{ autor }}</a>
+                    <a href="{% url 'biblioteca:autor' autor.id %}">{{ autor }}</a>
                 {% endfor %}
 
                 - Ano: {{ livro.ano_publicacao }}
@@ -34,16 +30,15 @@
 
                 <br>
 
-                <a href="{% url 'livro-editar' livro.id %}?next={{ request.get_full_path|urlencode }}">Editar</a>
-                <a href="{% url 'livro-excluir' livro.id %}?next={{ request.get_full_path|urlencode }}">Excluir</a>
+                <a href="{% url 'biblioteca:livro-editar' livro.id %}?next={{ request.get_full_path|urlencode }}">Editar</a>
+                <a href="{% url 'biblioteca:livro-excluir' livro.id %}?next={{ request.get_full_path|urlencode }}">Excluir</a>
             </li>
         {% empty %}
             <li>Nenhum livro cadastrado.</li>
         {% endfor %}
     </ul>
 
-    <a href="{% url 'create-autor' %}">Novo autor</a>
-    <a href="{% url 'sobre' %}">Sobre a biblioteca</a>
+    <a href="{% url 'biblioteca:create-autor' %}">Novo autor</a>
+    <a href="{% url 'biblioteca:sobre' %}">Sobre a biblioteca</a>
 
-</body>
-</html>
+{% endblock %}
